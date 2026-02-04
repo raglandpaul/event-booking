@@ -1,0 +1,333 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-04T14:56:27.166019945Z",
+  "total_tasks": 25,
+  "completed_tasks": 8,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "User Model",
+      "description": "Define the User model with fields: id (UUID), email (string, unique), password (string), company (string), subscriptionTier (string), createdAt (timestamp), updatedAt (timestamp). Include indexes on email and relationships: hasMany Project, hasMany Subscription.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/User.go"
+    },
+    {
+      "id": "task_002",
+      "category": "database",
+      "type": "model",
+      "title": "Project Model",
+      "description": "Define the Project model with fields: id (UUID), userId (UUID), projectName (string), figmaUrl (string), status (string), components (JSON), styles (JSON), createdAt (timestamp), updatedAt (timestamp). Include indexes on userId and status and relationships: belongsTo User, hasMany File.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/models/Project.go"
+    },
+    {
+      "id": "task_003",
+      "category": "database",
+      "type": "model",
+      "title": "File Model",
+      "description": "Define the File model with fields: id (UUID), projectId (UUID), filename (string), fileType (string), language (string), content (text), createdAt (timestamp), updatedAt (timestamp). Include indexes on projectId and fileType and relationships: belongsTo Project.",
+      "status": "pending",
+      "dependencies": [
+        "task_002"
+      ],
+      "file_path": "backend/models/File.go"
+    },
+    {
+      "id": "task_004",
+      "category": "database",
+      "type": "model",
+      "title": "Subscription Model",
+      "description": "Define the Subscription model with fields: id (UUID), userId (UUID), tier (string), status (string), expiresAt (timestamp), createdAt (timestamp), updatedAt (timestamp). Include indexes on userId and status and relationships: belongsTo User.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/models/Subscription.go"
+    },
+    {
+      "id": "task_005",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/auth/register",
+      "description": "Implement registration endpoint accepting company, email, password. Hash password with bcrypt, create User record, generate JWT token. Response: {token, userId}. No auth required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/auth.go"
+    },
+    {
+      "id": "task_006",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/auth/login",
+      "description": "Implement login endpoint accepting email, password. Validate credentials, generate JWT token. Response: {token, userId}. No auth required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/auth.go"
+    },
+    {
+      "id": "task_007",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects",
+      "description": "Implement endpoint to fetch user's projects. Require JWT auth. Response: {projects: array, total: number}. Used by Dashboard.",
+      "status": "pending",
+      "dependencies": [
+        "task_002",
+        "task_005"
+      ],
+      "file_path": "backend/routes/projects.go"
+    },
+    {
+      "id": "task_008",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/projects",
+      "description": "Implement endpoint to create project from Figma URL. Require JWT auth. Request: {figmaUrl, projectName}. Response: {projectId, status}. Used by Dashboard and Home.",
+      "status": "pending",
+      "dependencies": [
+        "task_002",
+        "task_005"
+      ],
+      "file_path": "backend/routes/projects.go"
+    },
+    {
+      "id": "task_009",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects/:id",
+      "description": "Implement endpoint to get specific project details. Require JWT auth. Response: {files: array, project: object}. Used by Code Editor.",
+      "status": "pending",
+      "dependencies": [
+        "task_002",
+        "task_003",
+        "task_005"
+      ],
+      "file_path": "backend/routes/projects.go"
+    },
+    {
+      "id": "task_010",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/analyze/:id",
+      "description": "Implement endpoint to analyze Figma design. Require JWT auth. Response: {analysis: object, components: array, styles: object}. Used by Design Analyzer.",
+      "status": "pending",
+      "dependencies": [
+        "task_002",
+        "task_005"
+      ],
+      "file_path": "backend/routes/analyze.go"
+    },
+    {
+      "id": "task_011",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/projects/:id/files",
+      "description": "Implement endpoint to get generated code files. Require JWT auth. Response: {files: array, structure: object}. Used by Code Editor.",
+      "status": "pending",
+      "dependencies": [
+        "task_003",
+        "task_005"
+      ],
+      "file_path": "backend/routes/projects.go"
+    },
+    {
+      "id": "task_012",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/user/profile",
+      "description": "Implement endpoint to get user profile. Require JWT auth. Response: {subscription: object, user: object}. Used by Dashboard.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_004",
+        "task_005"
+      ],
+      "file_path": "backend/routes/user.go"
+    },
+    {
+      "id": "task_013",
+      "category": "frontend",
+      "type": "component",
+      "title": "FigmaUrlInput Component",
+      "description": "Create reusable input for Figma URLs with validation. Props: url (string), onSubmit (function), isLoading (boolean). Used on Home and Dashboard pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/FigmaUrlInput.jsx"
+    },
+    {
+      "id": "task_014",
+      "category": "frontend",
+      "type": "component",
+      "title": "ProjectCard Component",
+      "description": "Create card displaying project preview and metadata. Props: project (object), onClick (function), onDelete (function). Used on Dashboard.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ProjectCard.jsx"
+    },
+    {
+      "id": "task_015",
+      "category": "frontend",
+      "type": "component",
+      "title": "CodePreview Component",
+      "description": "Create syntax-highlighted code display with copy. Props: code (string), language (string), filename (string). Used on Code Editor.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/CodePreview.jsx"
+    },
+    {
+      "id": "task_016",
+      "category": "frontend",
+      "type": "component",
+      "title": "ComponentTree Component",
+      "description": "Create interactive tree view of Figma components. Props: components (array), onSelect (function), selectedId (string). Used on Design Analyzer.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/ComponentTree.jsx"
+    },
+    {
+      "id": "task_017",
+      "category": "frontend",
+      "type": "component",
+      "title": "PricingCard Component",
+      "description": "Create pricing tier card with features and CTA. Props: tier (object), features (array), price (number), isPopular (boolean). Used on Pricing page.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/PricingCard.jsx"
+    },
+    {
+      "id": "task_018",
+      "category": "frontend",
+      "type": "page",
+      "title": "Home Page",
+      "description": "Build landing page with Hero, Features, How It Works, Pricing, CTA sections. Include FigmaUrlInput component. Route: /. No auth required. Uses FigmaUrlInput component.",
+      "status": "completed",
+      "dependencies": [
+        "task_013"
+      ],
+      "file_path": "frontend/src/pages/Home.jsx",
+      "started_at": "2026-02-04T14:56:31.69490572Z",
+      "completed_at": "2026-02-04T14:58:13.796620973Z"
+    },
+    {
+      "id": "task_019",
+      "category": "frontend",
+      "type": "page",
+      "title": "Dashboard Page",
+      "description": "Build dashboard with Project List, Import New Design, Recent Activity, Settings. Route: /dashboard. Auth required. Uses ProjectCard and FigmaUrlInput components. Calls /api/projects and /api/user/profile.",
+      "status": "completed",
+      "dependencies": [
+        "task_007",
+        "task_012",
+        "task_013",
+        "task_014"
+      ],
+      "file_path": "frontend/src/pages/Dashboard.jsx",
+      "started_at": "2026-02-04T14:58:13.895183669Z",
+      "completed_at": "2026-02-04T14:59:39.228347036Z"
+    },
+    {
+      "id": "task_020",
+      "category": "frontend",
+      "type": "page",
+      "title": "Design Analyzer Page",
+      "description": "Build analyzer with Design Preview, Component Tree, Style Analysis, Export Options. Route: /analyze. Auth required. Uses ComponentTree component. Calls /api/analyze/:id, /api/components/:id, /api/styles/:id.",
+      "status": "completed",
+      "dependencies": [
+        "task_010",
+        "task_016"
+      ],
+      "file_path": "frontend/src/pages/DesignAnalyzer.jsx",
+      "started_at": "2026-02-04T14:59:39.379872574Z",
+      "completed_at": "2026-02-04T15:01:04.44435145Z"
+    },
+    {
+      "id": "task_021",
+      "category": "frontend",
+      "type": "page",
+      "title": "Code Editor Page",
+      "description": "Build editor with File Explorer, Code Editor, Preview Panel, Export Actions. Route: /editor/:projectId. Auth required. Uses CodePreview component. Calls /api/projects/:id/files and /api/projects/:id/preview.",
+      "status": "completed",
+      "dependencies": [
+        "task_009",
+        "task_011",
+        "task_015"
+      ],
+      "file_path": "frontend/src/pages/CodeEditor.jsx",
+      "started_at": "2026-02-04T15:01:04.557454148Z",
+      "completed_at": "2026-02-04T15:02:59.579687161Z"
+    },
+    {
+      "id": "task_022",
+      "category": "frontend",
+      "type": "page",
+      "title": "Pricing Page",
+      "description": "Build pricing page with Pricing Tiers, Feature Comparison, FAQ, CTA. Route: /pricing. No auth required. Uses PricingCard component.",
+      "status": "completed",
+      "dependencies": [
+        "task_017"
+      ],
+      "file_path": "frontend/src/pages/Pricing.jsx",
+      "started_at": "2026-02-04T15:02:59.695603399Z",
+      "completed_at": "2026-02-04T15:03:50.320601808Z"
+    },
+    {
+      "id": "task_023",
+      "category": "frontend",
+      "type": "page",
+      "title": "Login Page",
+      "description": "Build login page with Login Form, Social Login, Sign Up Link. Route: /login. No auth required. Calls /api/auth/login.",
+      "status": "completed",
+      "dependencies": [
+        "task_006"
+      ],
+      "file_path": "frontend/src/pages/Login.jsx",
+      "started_at": "2026-02-04T15:03:50.43513943Z",
+      "completed_at": "2026-02-04T15:04:24.832714209Z"
+    },
+    {
+      "id": "task_024",
+      "category": "frontend",
+      "type": "page",
+      "title": "Sign Up Page",
+      "description": "Build signup page with Registration Form, Social Signup, Login Link. Route: /signup. No auth required. Calls /api/auth/register.",
+      "status": "completed",
+      "dependencies": [
+        "task_005"
+      ],
+      "file_path": "frontend/src/pages/SignUp.jsx",
+      "started_at": "2026-02-04T15:04:24.94767577Z",
+      "completed_at": "2026-02-04T15:05:14.35320783Z"
+    },
+    {
+      "id": "task_025",
+      "category": "frontend",
+      "type": "page",
+      "title": "App.jsx",
+      "description": "Main React entry point. Define routes: / (Home), /dashboard (Dashboard), /analyze (DesignAnalyzer), /editor/:projectId (CodeEditor), /pricing (Pricing), /login (Login), /signup (SignUp). Include auth context, navigation, and theme. Backend endpoints: /api/auth/register, /api/auth/login, /api/projects (GET/POST), /api/projects/:id, /api/analyze/:id, /api/projects/:id/files, /api/user/profile. Database models: User, Project, File, Subscription.",
+      "status": "completed",
+      "dependencies": [
+        "task_018",
+        "task_019",
+        "task_020",
+        "task_021",
+        "task_022",
+        "task_023",
+        "task_024"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "completed_at": "2026-02-04T15:05:19.977742Z"
+    }
+  ]
+}
